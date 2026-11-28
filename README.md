@@ -34,12 +34,22 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env`, set `OPENAI_API_KEY`, and optionally change `OPENAI_MODEL` (default: `gpt-4`). API usage may incur charges.
+Copy `.env.example` to `.env`, set `OPENAI_API_KEY`, and optionally change `OPENAI_MODEL` (default: `gpt-4`; select a model your account can access). The template does not contain real credentials. API usage may incur charges.
 
 ```bash
 python main.py --task "Read a CSV and calculate average salary" --mode basic
 python main.py --task "Read a CSV and filter high salaries" --mode agents
 ```
+
+## Offline tests
+
+After installing dependencies, run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover parser input formats, Python syntax checks, missing/empty/truncated model responses, and a mocked OpenAI API call. No API key, paid inference, or external network access is needed. Passing tests **does not** prove generated code is correct or safe to execute.
 
 ## Scope and limitations
 
@@ -56,6 +66,7 @@ python main.py --task "Read a CSV and filter high salaries" --mode agents
 - `prompts.py`: task and code-generation prompts.
 - `utils.py`: model calls, syntax checks, and subtask parsing.
 - `.env.example`: configuration template; `.env` is ignored by Git.
+- `tests/test_utils.py`: offline unit tests for utility functions.
 
 ## License
 
